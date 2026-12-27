@@ -36,11 +36,12 @@ def applica_regole(dati: dict, giudizi: dict, cfg: dict, portafoglio: dict | Non
         righe.append({**c, "giudizio": g, "punti": punti, "punti_totali": totale(punti)})
     righe.sort(key=lambda r: (-r["punti_totali"], r["ticker"]))
 
-    aperte = (portafoglio or {}).get("posizioni", [])
+    tutte = (portafoglio or {}).get("posizioni", [])
+    aperte = [x for x in tutte if x.get("conta", True)]  # "conta": false = aperta prima di questo metodo
     posti, settori = p["posizioni_max"] - len(aperte), {}
     for x in aperte:
         settori[x.get("settore")] = settori.get(x.get("settore"), 0) + 1
-    gia_in = {x["ticker"] for x in aperte}
+    gia_in = {x["ticker"] for x in tutte}
     for i, r in enumerate(righe):
         g, blocchi = r["giudizio"], []
         r["al_comitato"] = i < cfg["selezione"]["al_comitato"]
@@ -182,6 +183,11 @@ def pagina(dati: dict, giudizi: dict, righe: list[dict], portafoglio: dict | Non
         corpo = "".join(f'<tr><td>{escape(x["ticker"])}</td><td>{n(x.get("rendimento_pct"), 1, "%")}</td><td>{escape(x.get("nota") or "")}</td></tr>'
                         for x in portafoglio["posizioni"])
         h.append(f'<h2>Le tue posizioni</h2><div class="tab"><table><tr><th>Titolo</th><th>Rendimento</th><th>Da fare</th></tr>{corpo}</table></div>')
+        fuori = [x["ticker"] for x in portafoglio["posizioni"] if not x.get("conta", True)]
+        usati = len(portafoglio["posizioni"]) - len(fuori)
+        massimo = carica_config()["piano"]["posizioni_max"]
+        nota = f" Non contate perché aperte con altre regole: {', '.join(fuori)}." if fuori else ""
+        h.append(f'<p class="meta">Posti del comitato occupati: {usati} su {massimo}.{escape(nota)}</p>')
     esaminati = [r for r in righe if r["al_comitato"]]
     for titolo, gruppo in (("Compra", compra), ("Osserva", [r for r in esaminati if r["decisione"] == "OSSERVA"]),
                            ("Scarta", [r for r in righe if r["decisione"] == "SCARTA"])):

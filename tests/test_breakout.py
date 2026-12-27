@@ -156,6 +156,9 @@ def test_regole_del_comitato(tmp_path):
     assert dec(d, gi(comitato={})) == ["OSSERVA"] * 4
     assert dec({**d, "mercato_favorevole": False}, gi()) == ["OSSERVA"] * 4
     assert dec(d, gi(), {"posizioni": [{"ticker": f"P{i}", "settore": "Z"} for i in range(4)]}).count("COMPRA") == 1
+    vecchie = {"posizioni": [{"ticker": f"P{i}", "settore": "S0", "conta": False} for i in range(5)]}
+    assert dec(d, gi(), vecchie) == ["COMPRA"] * 4
+    assert dec(d, gi(), {"posizioni": [{"ticker": ts[0], "conta": False}]}).count("COMPRA") == 3
     stesso = {**d, "candidati": [{**c, "settore": "Tech"} for c in d["candidati"]]}
     assert dec(stesso, gi()).count("COMPRA") == 2
     with pytest.raises(ValueError):
