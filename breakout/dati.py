@@ -11,6 +11,8 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 import requests
 
+from . import bilanci
+
 NY = ZoneInfo("America/New_York")
 TICKER = re.compile(r"^[A-Z]{1,5}(-[A-Z])?$")
 COLONNE = ["Open", "High", "Low", "Close", "Volume"]
@@ -19,6 +21,14 @@ COLONNE = ["Open", "High", "Low", "Close", "Volume"]
 def ticker_ordinario(t: str) -> bool:
     """Esclude warrant, unit e right, che non sono azioni ordinarie."""
     return bool(TICKER.match(t)) and not (len(t) == 5 and t[-1] in "WUR")
+
+
+def togli_obbligazioni(df: pd.DataFrame) -> pd.DataFrame:
+    """Sul Nasdaq la quinta lettera G H I M N O P Z indica obbligazioni e privilegiate.
+    Si scartano solo se la stessa società ha anche un'azione con sigla più corta."""
+    corte = set(df.loc[df["ticker"].str.len() < 5, "cik"])
+    via = (df["ticker"].str.len() == 5) & df["ticker"].str[-1].isin(list("GHIMNOPZ")) & ~df["ticker"].str.contains("-") & df["cik"].isin(corte)
+    return df[~via]
 
 
 def solo_sedute_chiuse(df: pd.DataFrame, adesso: dt.datetime) -> pd.DataFrame:
@@ -44,6 +54,7 @@ class FontiReali:
             raise SystemExit("Manca il secret SEC_USER_AGENT (nome ed email richiesti dalla SEC). Vedi README.")
         self.s = requests.Session()
         self.s.headers["User-Agent"] = contatto
+        self._cache: dict = {}
 
     def _sec(self, url: str) -> dict:
         time.sleep(0.15)  # la SEC ammette al massimo 10 richieste al secondo
@@ -57,7 +68,7 @@ class FontiReali:
         df = df[df["exchange"].isin(borse)].copy()
         df["ticker"] = df["ticker"].str.upper().str.replace(".", "-", regex=False)
         df = df[df["ticker"].map(ticker_ordinario)].drop_duplicates("ticker")
-        return df[["ticker", "name", "cik"]].reset_index(drop=True)
+        return togli_obbligazioni(df)[["ticker", "name", "cik"]].reset_index(drop=True)
 
     def prezzi(self, tickers: list[str], blocco: int = 200) -> dict[str, pd.DataFrame]:
         out = self._scarica(tickers, blocco)
@@ -88,11 +99,20 @@ class FontiReali:
             time.sleep(1)
         return out
 
-    def fondamentali(self, t: str) -> dict:
+    def _societa(self, cik: int) -> dict | None:
+        if cik not in self._cache:
+            try:
+                self._cache[cik] = self._sec(f"https://data.sec.gov/submissions/CIK{int(cik):010d}.json")
+            except Exception:
+                self._cache[cik] = None
+        return self._cache[cik]
+
+    def _yahoo(self, t: str) -> tuple[str | None, str | None]:
+        """Settore e prossima trimestrale; None se Yahoo rifiuta la richiesta."""
         import yfinance as yf
-        titolo, info, date = yf.Ticker(t), {}, []
+        titolo, settore, date = yf.Ticker(t), None, []
         try:
-            info = titolo.info or {}
+            settore = (titolo.info or {}).get("sector")
         except Exception:
             pass
         try:
@@ -102,19 +122,28 @@ class FontiReali:
         oggi = dt.datetime.now(NY).date()
         future = sorted(d for d in (pd.Timestamp(x).date() for x in date) if d >= oggi)
         time.sleep(0.4)
+        return settore, future[0].isoformat() if future else None
+
+    def fondamentali(self, t: str, cik: int) -> dict:
+        try:
+            facts = self._sec(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{int(cik):010d}.json")["facts"]
+        except Exception:
+            facts = {}
+        oggi = dt.datetime.now(NY).date()
+        settore, trimestrale = self._yahoo(t)
         return {
-            "crescita_ricavi": numero(info.get("revenueGrowth")),
-            "debito_equity": numero(info.get("debtToEquity")),
-            "settore": info.get("sector"),
-            "trimestrale": future[0].isoformat() if future else None,
+            "crescita_ricavi": numero(bilanci.crescita_ricavi(facts, oggi)),
+            "debito_equity": numero(bilanci.debito_equity(facts, oggi)),
+            "settore": settore or bilanci.settore_sic((self._societa(cik) or {}).get("sic")),
+            "trimestrale": trimestrale,
         }
 
     def comunicazioni(self, cik: int, giorni: int = 7) -> list[dict] | None:
         """8-K e 6-K recenti: indizi per il catalizzatore. None se la SEC non risponde."""
-        try:
-            r = self._sec(f"https://data.sec.gov/submissions/CIK{int(cik):010d}.json")["filings"]["recent"]
-        except Exception:
+        societa = self._societa(cik)
+        if societa is None:
             return None
+        r = societa["filings"]["recent"]
         limite = (dt.date.today() - dt.timedelta(days=giorni)).isoformat()
         return [{"modulo": f, "data": d,
                  "link": f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{a.replace('-', '')}/{doc}"}

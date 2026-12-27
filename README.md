@@ -39,6 +39,8 @@ Ingresso entro 0,5 ATR dalla chiusura, stop a 2 ATR, uscita sotto la media a 20 
 - Il metodo **non è stato provato sul passato**: l'unica verifica è il registro.
 - Yahoo Finance si usa tramite una libreria non ufficiale che può bloccarsi. Sotto l'80% di copertura non escono segnali.
 - Non c'è un filtro di liquidità: possono comparire titoli piccoli, valutati dal risk manager.
+- Ricavi e debito vengono dai bilanci SEC; settore e data della trimestrale da Yahoo, che può rifiutare le richieste (il settore passa allora al codice SIC della SEC).
+- Obbligazioni e privilegiate Nasdaq riconoscibili dalla sigla sono escluse; le altre le verifica il comitato dal nome.
 - Il debito/capitale è poco indicativo per banche e assicurazioni.
 - GitHub può avviare la scansione con ore di ritardo.
 - Il registro contiene rendimenti lordi, senza costi eToro.

@@ -52,7 +52,7 @@ def scansiona(fonti, cfg: dict, uscita: Path, forza: bool = False) -> dict:
 
     provvisori = {t: punti(t) for t in trovati}
     ordine = sorted(trovati, key=lambda t: (-punteggio.totale(provvisori[t]), t))
-    fond = {t: fonti.fondamentali(t) for t in ordine[:cfg["selezione"]["da_approfondire"]]}
+    fond = {t: fonti.fondamentali(t, anagrafica[t]["cik"]) for t in ordine[:cfg["selezione"]["da_approfondire"]]}
     finali = {t: punti(t, fond[t]) for t in fond}
     scelti = sorted(fond, key=lambda t: (-punteggio.totale(finali[t]), t))[:cfg["selezione"]["al_catalizzatore"]]
 

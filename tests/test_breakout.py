@@ -5,8 +5,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from breakout import punteggio, registro, segnali
-from breakout.dati import numero, solo_sedute_chiuse, ticker_ordinario
+from breakout import bilanci, punteggio, registro, segnali
+from breakout.dati import numero, solo_sedute_chiuse, ticker_ordinario, togli_obbligazioni
 from breakout.rapporto import applica_regole, pagina
 from breakout.run import carica_config, scansiona
 
@@ -35,7 +35,7 @@ class Finte:
     def prezzi(self, ts):
         return {t: self.p[t] for t in ts if t in self.p}
 
-    def fondamentali(self, t):
+    def fondamentali(self, t, cik):
         return {"crescita_ricavi": 0.2, "debito_equity": None, "settore": "Tech", "trimestrale": None}
 
     def comunicazioni(self, cik):
@@ -169,3 +169,25 @@ def test_report_sicuro(tmp_path):
     h = pagina(d, g, applica_regole(d, g, CFG))
     assert "<script>" not in h and "javascript:" not in h and "COMPRA" in h
     assert "Oggi nessuna operazione" in pagina(d, {"titoli": []}, applica_regole(d, {"seduta": d["seduta"], "titoli": []}, CFG))
+
+
+def test_obbligazioni_escluse():
+    d = pd.DataFrame({"ticker": ["PFX", "PFXNZ", "GOOG", "GOOGL", "ABCDZ"], "cik": [1, 1, 2, 2, 3]})
+    assert list(togli_obbligazioni(d)["ticker"]) == ["PFX", "GOOG", "GOOGL", "ABCDZ"]
+
+
+def test_bilanci():
+    oggi = dt.date(2026, 12, 27)
+    q = lambda a, b, v: {"start": a, "end": b, "val": v, "filed": b}
+    i = lambda v, b="2026-09-30": {"USD": [{"end": b, "val": v, "filed": b}]}
+    f = {"us-gaap": {
+        "Revenues": {"units": {"USD": [q("2025-07-01", "2025-09-30", 100), q("2026-07-01", "2026-09-30", 120),
+                                       q("2026-01-01", "2026-09-30", 900)]}},
+        "StockholdersEquity": {"units": i(200)}, "LongTermDebtNoncurrent": {"units": i(80)},
+        "LongTermDebtCurrent": {"units": i(20)}}}
+    assert bilanci.crescita_ricavi(f, oggi) == pytest.approx(0.2)
+    assert bilanci.debito_equity(f, oggi) == 50
+    assert bilanci.crescita_ricavi(f, dt.date(2028, 1, 1)) is None  # dati vecchi
+    assert bilanci.crescita_ricavi({}, oggi) is None and bilanci.debito_equity({}, oggi) is None
+    assert bilanci.debito_equity({"us-gaap": {"StockholdersEquity": {"units": i(200)}}}, oggi) is None
+    assert bilanci.settore_sic("2836") == "Farmaceutico e biotech" and bilanci.settore_sic("") is None

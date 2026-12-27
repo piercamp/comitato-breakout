@@ -18,7 +18,7 @@ punteggio:
   volume_pieno: 4.0           # da qui in su punteggio volume massimo
   contrazione_piena: 0.70     # volatilità recente / precedente: massimo punteggio
   contrazione_nulla: 1.00     # da qui in su zero punti
-  debito_equity_max: 150      # in percentuale, come fornito da Yahoo
+  debito_equity_max: 150      # in percentuale, dai bilanci SEC
 
 selezione:
   da_approfondire: 40         # titoli per cui si leggono i fondamentali
