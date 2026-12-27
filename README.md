@@ -32,7 +32,7 @@ Ingresso entro 0,5 ATR dalla chiusura, stop a 2 ATR, uscita sotto la media a 20 
 
 ## File
 - `config.yaml`: tutti i parametri.
-- `output/candidati.json`: risultati dell'ultima seduta. `output/registro.csv`: ogni segnale con i suoi esiti.
+- `output/candidati.json`: risultati dell'ultima seduta. `output/registro.csv`: ogni segnale con i suoi esiti. `output/decisioni.csv`: i giudizi del comitato, senza dati del conto.
 - `privato/`: report e dati del conto, esclusi da Git.
 
 ## Limiti
@@ -40,6 +40,7 @@ Ingresso entro 0,5 ATR dalla chiusura, stop a 2 ATR, uscita sotto la media a 20 
 - Yahoo Finance si usa tramite una libreria non ufficiale che può bloccarsi. Sotto l'80% di copertura non escono segnali.
 - Non c'è un filtro di liquidità: possono comparire titoli piccoli, valutati dal risk manager.
 - Ricavi e debito vengono dai bilanci SEC; settore e data della trimestrale da Yahoo, che può rifiutare le richieste (il settore passa allora al codice SIC della SEC).
+- Per banche e società estere ricavi e debito SEC sono spesso N/D: il comitato li cerca nelle fonti primarie.
 - Obbligazioni e privilegiate Nasdaq riconoscibili dalla sigla sono escluse; le altre le verifica il comitato dal nome.
 - Il debito/capitale è poco indicativo per banche e assicurazioni.
 - GitHub può avviare la scansione con ore di ritardo.

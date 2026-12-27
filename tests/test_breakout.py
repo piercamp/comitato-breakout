@@ -191,3 +191,13 @@ def test_bilanci():
     assert bilanci.crescita_ricavi({}, oggi) is None and bilanci.debito_equity({}, oggi) is None
     assert bilanci.debito_equity({"us-gaap": {"StockholdersEquity": {"units": i(200)}}}, oggi) is None
     assert bilanci.settore_sic("2836") == "Farmaceutico e biotech" and bilanci.settore_sic("") is None
+
+
+def test_registro_decisioni(tmp_path):
+    from breakout.decisioni import registra
+    d = scansiona(Finte(), CFG, tmp_path)
+    g = {"seduta": d["seduta"], "titoli": [_giudizio(c["ticker"], veto=i == 0) for i, c in enumerate(d["candidati"])]}
+    f = tmp_path / "decisioni.csv"
+    registra(d, g, CFG, f)
+    df = registra(d, g, CFG, f)
+    assert len(df) == 4 and list(df["decisione"]).count("SCARTA") == 1
