@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+# mai pubblicare dati del conto o report
+privato/
+*.html
+.env

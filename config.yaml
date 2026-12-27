@@ -1,0 +1,38 @@
+# Comitato breakout: tutti i parametri del metodo. Si cambiano solo qui.
+borse: [NYSE, Nasdaq]
+copertura_minima: 0.80        # sotto questa quota di titoli con prezzi aggiornati: nessun segnale
+
+segnale:                      # condizioni tutte obbligatorie
+  volume_minimo: 1.5          # volte la media delle 20 sedute precedenti
+  posizione_chiusura: 0.6667  # chiusura nel terzo superiore del range di giornata
+  distanza_max_atr: 2.0       # ATR sopra la media a 20 giorni
+
+pesi:                         # totale 100
+  forza_relativa: 30
+  volume: 25
+  catalizzatore: 25           # assegnato dal comitato, solo con fonte verificata
+  volatilita: 10
+  fondamentali: 10
+
+punteggio:
+  volume_pieno: 4.0           # da qui in su punteggio volume massimo
+  contrazione_piena: 0.70     # volatilità recente / precedente: massimo punteggio
+  contrazione_nulla: 1.00     # da qui in su zero punti
+  debito_equity_max: 150      # in percentuale, come fornito da Yahoo
+
+selezione:
+  da_approfondire: 40         # titoli per cui si leggono i fondamentali
+  al_catalizzatore: 20
+  al_comitato: 10
+
+piano:
+  zona_atr: 0.5               # ingresso entro +/- 0,5 ATR dalla chiusura; oltre non si insegue
+  stop_atr: 2.0
+  rischio_pct: 1.0            # % del capitale persa se scatta lo stop
+  posizione_max_pct: 20.0     # con 5 posizioni non si supera il 100% del capitale
+  posizioni_max: 5
+  per_settore_max: 2
+  sedute_max: 60
+  allerta_trimestrale_sedute: 5
+
+esiti: [5, 20, 60]
