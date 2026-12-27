@@ -4,7 +4,7 @@ const VISTE = {'1d':['i1','ogni 5 minuti'],'5d':['i5','ogni 15 minuti'],'1m':['g
 const num = v => v.toLocaleString('it-IT', {minimumFractionDigits:2, maximumFractionDigits:2});
 const parti = t => ({a:t.slice(0,4), m:MESI[+t.slice(5,7)-1], g:+t.slice(8,10), h:t.slice(11)});
 const lunga = t => { const p = parti(t); return `${p.g} ${p.m} ${p.a}` + (p.h ? `, ${p.h}` : ''); };
-const corta = (t, v) => { const p = parti(t); return v==='1d' ? p.h : v==='all' ? p.a : v==='3a' ? `${p.m} ${p.a}` : `${p.g} ${p.m}`; };
+const corta = (t, v) => { const p = parti(t); return v==='1d' ? p.h || 'chiusura' : v==='all' ? p.a : v==='3a' ? `${p.m} ${p.a}` : `${p.g} ${p.m}`; };
 function inizio(fine, v) {
   if (v==='ytd') return fine.slice(0,4)+'-01-01';
   const n = {'1m':1,'3m':3,'6m':6}[v]; if (!n) return '';
@@ -13,7 +13,9 @@ function inizio(fine, v) {
   d.setUTCDate(Math.min(g, max)); return d.toISOString().slice(0,10);
 }
 function punti(s, v) {
-  const serie = s[VISTE[v][0]] || []; if (!serie.length) return {p:[], base:null};
+  let serie = s[VISTE[v][0]] || []; if (!serie.length) return {p:[], base:null};
+  // l'ultimo scambio infragiornaliero può differire dalla chiusura ufficiale: la si aggiunge in coda
+  if ((v==='1d' || v==='5d') && s.g?.length && s.g.at(-1)[0] === serie.at(-1)[0].slice(0,10)) serie = [...serie, s.g.at(-1)];
   const da = inizio(serie.at(-1)[0], v), p = serie.filter(x => x[0] >= da);
   // 1d e ytd si misurano dalla chiusura precedente, le altre viste dal primo punto mostrato
   const prima = v==='1d' ? s.g.filter(x => x[0] < p[0][0].slice(0,10)) : v==='ytd' ? serie.filter(x => x[0] < da) : [];
