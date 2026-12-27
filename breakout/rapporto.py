@@ -14,6 +14,7 @@ from .run import RADICE, carica_config
 
 RUOLI = [("macro", "Macro"), ("fondamentale", "Fondamentale"), ("tecnico", "Tecnico"),
          ("rischio", "Rischio"), ("contraria", "Perché NON comprare")]
+VISTE = [("1d", "1d"), ("5d", "5d"), ("1m", "1m"), ("3m", "3m"), ("6m", "6m"), ("ytd", "YTD"), ("3a", "3a"), ("all", "All")]
 VOCI = [("forza_relativa", "Forza relativa"), ("volume", "Volume"), ("catalizzatore", "Catalizzatore"),
         ("volatilita", "Volatilità in calo"), ("fondamentali", "Fondamentali")]
 
@@ -96,19 +97,11 @@ def link(url, testo) -> str:
     return f'<a href="{escape(url, True)}" rel="noopener">{escape(testo)}</a>' if url.startswith("https://") else escape(testo)
 
 
-def grafico(serie: list[float], piano: dict) -> str:
-    L, A, dx = 640, 200, 92
-    livelli = [("Ingresso max", piano["ingresso_max"], "ing"), ("Stop", piano["stop"], "stop")] if piano["valido"] else []
-    tutti = serie + [v for _, v, _ in livelli]
-    lo, hi = min(tutti), max(tutti)
-    y = lambda v: 14 + (hi - v) / ((hi - lo) or 1) * (A - 28)
-    x = lambda i: i / max(1, len(serie) - 1) * (L - dx)
-    linea = " ".join(f"{x(i):.1f},{y(v):.1f}" for i, v in enumerate(serie))
-    s = f'<svg viewBox="0 0 {L} {A}" role="img" aria-label="Chiusure delle ultime {len(serie)} sedute, con ingresso massimo e stop">'
-    for nome, v, cl in livelli:
-        s += (f'<line class="{cl}" x1="0" x2="{L - dx + 4}" y1="{y(v):.1f}" y2="{y(v):.1f}"/>'
-              f'<text x="{L - dx + 8}" y="{y(v) - 2:.1f}">{nome}</text><text x="{L - dx + 8}" y="{y(v) + 12:.1f}">{n(v)}</text>')
-    return s + f'<polyline points="{linea}"/><circle cx="{x(len(serie) - 1):.1f}" cy="{y(serie[-1]):.1f}" r="4"/></svg>'
+def grafico(ticker: str, piano: dict) -> str:
+    liv = f' data-ing="{piano["ingresso_max"]}" data-stop="{piano["stop"]}"' if piano["valido"] else ""
+    tasti = "".join(f'<button type="button" data-v="{v}">{t}</button>' for v, t in VISTE)
+    return (f'<div class="grafico" data-t="{escape(ticker, True)}"{liv}><div class="viste" role="group" aria-label="Orizzonte temporale">{tasti}</div>'
+            '<p class="info" aria-live="polite">Grafico N/D</p><svg role="img"></svg><p class="livelli"></p></div>')
 
 
 def scheda(r: dict) -> str:
@@ -123,7 +116,7 @@ def scheda(r: dict) -> str:
         h.append(f'<p class="avviso">Regole applicate: {escape("; ".join(r["blocchi"]))}.</p>')
     if g.get("motivo"):
         h.append(f'<p>{escape(g["motivo"])}</p>')
-    h.append(grafico(r["grafico"], pi))
+    h.append(grafico(r["ticker"], pi))
     if d == "COMPRA":
         sc = g.get("scenari") or {}
         medio = sc.get("medio")
@@ -155,15 +148,20 @@ main{max-width:760px;margin:auto;padding:24px 16px 48px}h1{font-size:1.6rem;line
 h3{font-size:1.15rem;margin:0}h3 small{font-weight:400;color:var(--sub);font-size:.85rem}p{margin:8px 0}.meta{color:var(--sub);font-size:.9rem}
 article{background:var(--card);border:1px solid var(--bordo);border-radius:8px;padding:16px;margin:0 0 16px}
 header{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.esito{color:var(--oss)}.compra .esito{color:var(--ok)}.scarta .esito{color:var(--no)}
-.sintesi{font-size:1.15rem;font-weight:600}.avviso{color:var(--oss)}svg{width:100%;height:auto;margin:8px 0}polyline{fill:none;stroke:var(--fg);stroke-width:2}
-circle{fill:var(--fg)}line{stroke-width:1.5;stroke-dasharray:5 4}.ing{stroke:var(--ok)}.stop{stroke:var(--no)}text{fill:var(--sub);font-size:13px}
+.sintesi{font-size:1.15rem;font-weight:600}.avviso{color:var(--oss)}svg{width:100%;height:auto;margin:8px 0}polyline{fill:none;stroke:var(--fg);stroke-width:2;stroke-linejoin:round}
+.grafico svg{display:block;height:210px;margin:4px 0;touch-action:pan-y}circle{fill:var(--fg)}line{stroke-width:1.5;stroke-dasharray:5 4}line.gr{stroke:var(--bordo);stroke-width:1;stroke-dasharray:none}
+line.ing{stroke:var(--ok)}line.stop{stroke:var(--no)}text{fill:var(--sub);font-size:12px}.viste{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin-top:12px;border-bottom:1px solid var(--bordo)}
+.viste button{min-height:44px;padding:0;border:0;border-bottom:3px solid transparent;background:none;color:var(--sub);font:inherit;font-size:14px;cursor:pointer}
+.viste button[aria-pressed=true]{color:var(--fg);font-weight:700;border-color:var(--fg)}.viste button:disabled{opacity:.4;cursor:default}.viste button:focus-visible{outline:2px solid var(--fg);outline-offset:-3px}
+.info{font-size:.9rem;font-variant-numeric:tabular-nums;min-height:2.7em;margin:8px 0 0}.livelli{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.85rem;margin:0}.livelli .ing{color:var(--ok)}.livelli .stop{color:var(--no)}
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px 16px;margin:12px 0}dl div{min-width:0}dt{color:var(--sub);font-size:.85rem}
 dd{margin:0;font-variant-numeric:tabular-nums}.pareri{display:block}.pareri dd{margin:0 0 10px}summary{cursor:pointer;padding:8px 0}a{color:inherit}
 .tab{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--bordo)}
 """
 
 
-def pagina(dati: dict, giudizi: dict, righe: list[dict], portafoglio: dict | None = None) -> str:
+def pagina(dati: dict, giudizi: dict, righe: list[dict], portafoglio: dict | None = None,
+           grafici: dict | None = None) -> str:
     compra = [r for r in righe if r["decisione"] == "COMPRA"]
     sintesi = f'Da valutare per l\'acquisto: {", ".join(r["ticker"] for r in compra)}' if compra else "Oggi nessuna operazione"
     spy, fav = dati["spy"], dati["mercato_favorevole"]
@@ -194,7 +192,14 @@ def pagina(dati: dict, giudizi: dict, righe: list[dict], portafoglio: dict | Non
         if gruppo:
             h.append(f"<h2>{titolo}</h2>" + "".join(scheda(r) for r in gruppo))
     h.append('<p class="meta">Analisi prodotta da un\'AI su dati gratuiti, che possono contenere errori. Il metodo non è stato verificato sul passato. '
-             'Non è consulenza finanziaria e nessun rendimento è garantito.</p></main></body></html>')
+             'Non è consulenza finanziaria e nessun rendimento è garantito. '
+             'Grafici: prezzi rettificati per split e dividendi.</p></main>')
+    mostrati = {r["ticker"] for r in righe}
+    serie = {t: x for t, x in (grafici or {}).get("titoli", {}).items() if t in mostrati} if (
+        grafici and grafici.get("seduta") == dati["seduta"]) else {}
+    testo = json.dumps(serie, separators=(",", ":")).replace("<", "\\u003c")
+    js = (Path(__file__).parent / "grafico.js").read_text(encoding="utf-8")
+    h.append(f'<script type="application/json" id="serie">{testo}</script><script>{js}</script></body></html>')
     return "".join(h)
 
 
@@ -202,8 +207,10 @@ def main(argv: list[str]) -> None:
     leggi = lambda f: json.loads(Path(f).read_text(encoding="utf-8"))
     dati, giudizi, cfg = leggi(RADICE / "output" / "candidati.json"), leggi(argv[0]), carica_config()
     port = leggi(argv[2]) if len(argv) > 2 else None
+    f = RADICE / "output" / "grafici.json"
+    graf = leggi(f) if f.exists() else None
     righe = applica_regole(dati, giudizi, cfg, port)
-    Path(argv[1]).write_text(pagina(dati, giudizi, righe, port), encoding="utf-8")
+    Path(argv[1]).write_text(pagina(dati, giudizi, righe, port, graf), encoding="utf-8")
     for r in righe:
         print(r["ticker"], r["punti_totali"], r["decisione"], "; ".join(r["blocchi"]))
 

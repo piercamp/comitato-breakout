@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 import requests
 
-from . import bilanci
+from . import bilanci, grafici
 
 NY = ZoneInfo("America/New_York")
 TICKER = re.compile(r"^[A-Z]{1,5}(-[A-Z])?$")
@@ -98,6 +98,27 @@ class FontiReali:
                     out[t] = df
             time.sleep(1)
         return out
+
+    def grafici(self, tickers: list[str], seduta: str) -> dict[str, dict]:
+        import yfinance as yf
+        if not tickers:
+            return {}
+
+        def scarica(**k):
+            try:
+                return yf.download(tickers, group_by="ticker", auto_adjust=True, progress=False, **k)
+            except Exception as e:
+                print(f"Storico grafici non scaricato: {type(e).__name__}")
+                return None
+
+        def serie(dati, t):
+            try:
+                return dati[t]["Close"]
+            except (KeyError, TypeError):
+                return None
+
+        lungo, breve = scarica(period="max", interval="1d"), scarica(period="5d", interval="5m")
+        return {t: grafici.componi(serie(lungo, t), serie(breve, t), seduta) for t in tickers}
 
     def _societa(self, cik: int) -> dict | None:
         if cik not in self._cache:

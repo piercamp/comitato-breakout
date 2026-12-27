@@ -32,7 +32,7 @@ Ingresso entro 0,5 ATR dalla chiusura, stop a 2 ATR, uscita sotto la media a 20 
 
 ## File
 - `config.yaml`: tutti i parametri.
-- `output/candidati.json`: risultati dell'ultima seduta. `output/registro.csv`: ogni segnale con i suoi esiti. `output/decisioni.csv`: i giudizi del comitato, senza dati del conto.
+- `output/candidati.json`: risultati dell'ultima seduta. `output/grafici.json`: serie dei grafici, da 5 minuti a tutto lo storico. `output/registro.csv`: ogni segnale con i suoi esiti. `output/decisioni.csv`: i giudizi del comitato, senza dati del conto.
 - `privato/`: report e dati del conto, esclusi da Git.
 
 ## Limiti

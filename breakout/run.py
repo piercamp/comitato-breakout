@@ -58,7 +58,6 @@ def scansiona(fonti, cfg: dict, uscita: Path, forza: bool = False) -> dict:
 
     candidati = []
     for t in scelti:
-        serie = aggiornati[t]["Close"].tail(120)
         candidati.append({
             "ticker": t, "nome": anagrafica[t]["name"], **fond[t],
             "misure": {k: None if v is None else round(v, 4) for k, v in misure[t].items()},
@@ -66,7 +65,6 @@ def scansiona(fonti, cfg: dict, uscita: Path, forza: bool = False) -> dict:
             "punti": finali[t], "punti_calcolati": punteggio.totale(finali[t]),
             "piano": punteggio.piano(misure[t]["chiusura"], misure[t]["atr"], cfg),
             "comunicazioni_sec": fonti.comunicazioni(anagrafica[t]["cik"]),
-            "grafico": [round(float(x), 4) for x in serie],
         })
     ris = {
         "generato_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
@@ -81,6 +79,8 @@ def scansiona(fonti, cfg: dict, uscita: Path, forza: bool = False) -> dict:
               "punti_calcolati": punteggio.totale(finali.get(t, provvisori[t])),
               "atr_pct": round(misure[t]["atr"] / misure[t]["chiusura"], 5)} for t in ordine]
     registro.aggiorna(uscita / "registro.csv", nuovi, prezzi, spy, cfg)
+    serie = {"seduta": seduta, "titoli": fonti.grafici(scelti, seduta)}
+    (uscita / "grafici.json").write_text(json.dumps(serie, separators=(",", ":"), allow_nan=False), encoding="utf-8")
     file.write_text(json.dumps(ris, ensure_ascii=False, indent=1, allow_nan=False), encoding="utf-8")
     print(f"Seduta {seduta}: copertura {copertura:.0%}, segnali {len(trovati)}, candidati {len(candidati)}.")
     return ris

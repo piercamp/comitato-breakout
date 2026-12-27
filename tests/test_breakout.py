@@ -38,6 +38,9 @@ class Finte:
     def fondamentali(self, t, cik):
         return {"crescita_ricavi": 0.2, "debito_equity": None, "settore": "Tech", "trimestrale": None}
 
+    def grafici(self, ts, seduta):
+        return {t: {} for t in ts}
+
     def comunicazioni(self, cik):
         return []
 
@@ -170,7 +173,7 @@ def test_report_sicuro(tmp_path):
     g = {"seduta": d["seduta"], "titoli": [_giudizio(d["candidati"][0]["ticker"], motivo="<script>x</script>",
          catalizzatore={"testo": "y", "link": "javascript:alert(1)"})]}
     h = pagina(d, g, applica_regole(d, g, CFG))
-    assert "<script>" not in h and "javascript:" not in h and "COMPRA" in h
+    assert "<script>x" not in h and "javascript:" not in h and "COMPRA" in h
     assert "Oggi nessuna operazione" in pagina(d, {"titoli": []}, applica_regole(d, {"seduta": d["seduta"], "titoli": []}, CFG))
 
 
@@ -204,3 +207,16 @@ def test_registro_decisioni(tmp_path):
     registra(d, g, CFG, f)
     df = registra(d, g, CFG, f)
     assert len(df) == 4 and list(df["decisione"]).count("SCARTA") == 1
+
+
+def test_serie_dei_grafici():
+    from breakout.grafici import componi
+    g = pd.Series(range(1, 1501), index=pd.bdate_range(end="2026-12-28", periods=1500), dtype=float)
+    giorni = pd.bdate_range("2026-12-18", "2026-12-24")
+    i = pd.concat([pd.Series(1.0, index=pd.date_range(d + pd.Timedelta("9h30min"), periods=78, freq="5min", tz="America/New_York")) for d in giorni])
+    r = componi(g, i.tz_convert("UTC"), "2026-12-24")
+    assert r["g"][-1][0] == r["s"][-1][0] == r["m"][-1][0] == "2026-12-24"
+    assert len(r["i1"]) == 78 and r["i1"][0][0] == "2026-12-24T09:30" and len(r["i5"]) == 26 * 5
+    assert 155 <= len(r["s"]) <= 158 and len(r["m"]) >= 68
+    assert componi(None, None, "2026-12-24")["g"] == []
+    assert componi(None, i.tz_convert("UTC"), "2026-12-28")["i1"] == []  # seduta senza dati infragiornalieri
