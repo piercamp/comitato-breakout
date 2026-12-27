@@ -169,7 +169,7 @@ def pagina(dati: dict, giudizi: dict, righe: list[dict], portafoglio: dict | Non
     macro = giudizi.get("macro") or {}
     fonti = " · ".join(link(f.get("link"), f.get("titolo", "fonte")) for f in macro.get("fonti", []))
     h = [f'<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-         f'<title>Comitato breakout</title><style>{CSS}</style></head><body><main>'
+         f'<title>Comitato breakout</title><meta name="claude:search" content="Report quotidiano sui breakout delle azioni USA: decisioni del comitato, grafici, livelli di ingresso e stop, posizioni aperte e fonti."><style>{CSS}</style></head><body><main>'
          f'<h1>Comitato breakout</h1><p class="meta">Seduta USA del {escape(dati["seduta"])} · dati generati {escape(dati["generato_utc"])}</p>'
          f'<p class="sintesi">{escape(sintesi)}</p>'
          f'<p>Mercato {"favorevole" if fav else "sfavorevole: solo osservazione"}: SPY {n(spy["chiusura"])} $, media a 200 giorni {n(spy["media200"])} $.</p>']
