@@ -1,17 +1,212 @@
 {
- "generato_utc": "2026-12-29T04:20+00:00",
- "seduta": "2026-12-28",
+ "generato_utc": "2026-12-30T02:51+00:00",
+ "seduta": "2026-12-29",
  "seduta_valida": true,
- "copertura": 0.997,
- "titoli_universo": 6230,
- "titoli_misurati": 5695,
+ "copertura": 0.996,
+ "titoli_universo": 6232,
+ "titoli_misurati": 5678,
  "mercato_favorevole": true,
  "spy": {
-  "chiusura": 738.58,
-  "media200": 733.25
+  "chiusura": 736.27,
+  "media200": 733.66
  },
- "segnali_trovati": 4,
+ "segnali_trovati": 10,
  "candidati": [
+  {
+   "ticker": "CVEO",
+   "nome": "Civeo Corp",
+   "crescita_ricavi": 0.1326,
+   "debito_equity": 147.7,
+   "settore": "Consumer Cyclical",
+   "trimestrale": "2027-03-03",
+   "misure": {
+    "chiusura": 34.9,
+    "variazione": 0.0125,
+    "volume_rel": 3.0569,
+    "pos_chiusura": 0.8222,
+    "sma20": 33.687,
+    "sma50": 33.1368,
+    "sma200": 32.4447,
+    "atr": 1.1192,
+    "distanza_atr": 1.0838,
+    "contrazione": 0.7018,
+    "rend_3m": 0.0775,
+    "scambi_medi_usd": 2680725.8531
+   },
+   "extra_spy_3m": 0.1109,
+   "punti": {
+    "forza_relativa": 23.6,
+    "volume": 19.3,
+    "volatilita": 9.9,
+    "fondamentali": 10.0
+   },
+   "punti_calcolati": 62.8,
+   "piano": {
+    "valido": true,
+    "ingresso_min": 34.3404,
+    "ingresso_max": 35.4596,
+    "stop": 32.6616,
+    "distanza_stop_pct": 6.41,
+    "quota_capitale_pct": 15.6
+   },
+   "comunicazioni_sec": []
+  },
+  {
+   "ticker": "PRCH",
+   "nome": "Porch Group, Inc.",
+   "crescita_ricavi": 0.2234,
+   "debito_equity": 5360.1,
+   "settore": "Financial Services",
+   "trimestrale": "2027-02-10",
+   "misure": {
+    "chiusura": 24.08,
+    "variazione": 0.0152,
+    "volume_rel": 2.3125,
+    "pos_chiusura": 0.9359,
+    "sma20": 22.9873,
+    "sma50": 21.2723,
+    "sma200": 14.8592,
+    "atr": 0.9385,
+    "distanza_atr": 1.1644,
+    "contrazione": 0.6274,
+    "rend_3m": 0.4532,
+    "scambi_medi_usd": 33177313.1245
+   },
+   "extra_spy_3m": 0.4866,
+   "punti": {
+    "forza_relativa": 29.1,
+    "volume": 14.9,
+    "volatilita": 10.0,
+    "fondamentali": 5.0
+   },
+   "punti_calcolati": 59.0,
+   "piano": {
+    "valido": true,
+    "ingresso_min": 23.6107,
+    "ingresso_max": 24.5492,
+    "stop": 22.203,
+    "distanza_stop_pct": 7.79,
+    "quota_capitale_pct": 12.8
+   },
+   "comunicazioni_sec": []
+  },
+  {
+   "ticker": "EVER",
+   "nome": "EverQuote, Inc.",
+   "crescita_ricavi": 0.2537,
+   "debito_equity": null,
+   "settore": "Communication Services",
+   "trimestrale": "2027-02-22",
+   "misure": {
+    "chiusura": 27.29,
+    "variazione": 0.0055,
+    "volume_rel": 2.9343,
+    "pos_chiusura": 0.8476,
+    "sma20": 28.3947,
+    "sma50": 27.1895,
+    "sma200": 22.4171,
+    "atr": 1.136,
+    "distanza_atr": -0.9725,
+    "contrazione": 0.8335,
+    "rend_3m": 0.4432,
+    "scambi_medi_usd": 13146276.1857
+   },
+   "extra_spy_3m": 0.4766,
+   "punti": {
+    "forza_relativa": 29.0,
+    "volume": 18.6,
+    "volatilita": 5.6,
+    "fondamentali": 5.0
+   },
+   "punti_calcolati": 58.2,
+   "piano": {
+    "valido": true,
+    "ingresso_min": 26.722,
+    "ingresso_max": 27.858,
+    "stop": 25.018,
+    "distanza_stop_pct": 8.33,
+    "quota_capitale_pct": 12.0
+   },
+   "comunicazioni_sec": []
+  },
+  {
+   "ticker": "ATRC",
+   "nome": "AtriCure, Inc.",
+   "crescita_ricavi": 0.1503,
+   "debito_equity": 11.4,
+   "settore": "Healthcare",
+   "trimestrale": "2027-02-16",
+   "misure": {
+    "chiusura": 59.82,
+    "variazione": 0.0208,
+    "volume_rel": 2.2993,
+    "pos_chiusura": 0.7468,
+    "sma20": 59.9615,
+    "sma50": 58.7874,
+    "sma200": 42.9389,
+    "atr": 2.3979,
+    "distanza_atr": -0.059,
+    "contrazione": 0.8349,
+    "rend_3m": 0.0305,
+    "scambi_medi_usd": 44274045.2907
+   },
+   "extra_spy_3m": 0.0639,
+   "punti": {
+    "forza_relativa": 21.8,
+    "volume": 14.8,
+    "volatilita": 5.5,
+    "fondamentali": 10.0
+   },
+   "punti_calcolati": 52.1,
+   "piano": {
+    "valido": true,
+    "ingresso_min": 58.6211,
+    "ingresso_max": 61.0189,
+    "stop": 55.0243,
+    "distanza_stop_pct": 8.02,
+    "quota_capitale_pct": 12.5
+   },
+   "comunicazioni_sec": []
+  },
+  {
+   "ticker": "BWLP",
+   "nome": "BW LPG Ltd",
+   "crescita_ricavi": null,
+   "debito_equity": 46.6,
+   "settore": "Energy",
+   "trimestrale": "2027-03-02",
+   "misure": {
+    "chiusura": 24.41,
+    "variazione": 0.0432,
+    "volume_rel": 2.4724,
+    "pos_chiusura": 0.9079,
+    "sma20": 22.8622,
+    "sma50": 22.3629,
+    "sma200": 19.9495,
+    "atr": 0.7889,
+    "distanza_atr": 1.9621,
+    "contrazione": 0.7873,
+    "rend_3m": 0.0468,
+    "scambi_medi_usd": 15199821.6841
+   },
+   "extra_spy_3m": 0.0802,
+   "punti": {
+    "forza_relativa": 22.4,
+    "volume": 15.8,
+    "volatilita": 7.1,
+    "fondamentali": 5.0
+   },
+   "punti_calcolati": 50.3,
+   "piano": {
+    "valido": true,
+    "ingresso_min": 24.0156,
+    "ingresso_max": 24.8044,
+    "stop": 22.8323,
+    "distanza_stop_pct": 6.46,
+    "quota_capitale_pct": 15.5
+   },
+   "comunicazioni_sec": []
+  },
   {
    "ticker": "AOMC",
    "nome": "American Ocean Minerals Corp",
@@ -20,151 +215,190 @@
    "settore": "Basic Materials",
    "trimestrale": "2027-03-30",
    "misure": {
-    "chiusura": 13.47,
-    "variazione": 0.2415,
-    "volume_rel": 2.8869,
-    "pos_chiusura": 0.9005,
-    "sma20": 9.8733,
-    "sma50": 7.9173,
-    "sma200": 2.6609,
-    "atr": 1.9537,
-    "distanza_atr": 1.841,
-    "contrazione": 1.7056,
-    "rend_3m": 18.188,
-    "scambi_medi_usd": 669121.6052
+    "chiusura": 13.51,
+    "variazione": 0.003,
+    "volume_rel": 2.0908,
+    "pos_chiusura": 0.9195,
+    "sma20": 10.0583,
+    "sma50": 8.1747,
+    "sma200": 2.7202,
+    "atr": 2.0666,
+    "distanza_atr": 1.6703,
+    "contrazione": 1.702,
+    "rend_3m": 18.1903,
+    "scambi_medi_usd": 805973.9579
    },
-   "extra_spy_3m": 18.2202,
+   "extra_spy_3m": 18.2237,
    "punti": {
     "forza_relativa": 30.0,
-    "volume": 18.3,
+    "volume": 13.5,
     "volatilita": 0.0,
     "fondamentali": 5.0
    },
-   "punti_calcolati": 53.3,
+   "punti_calcolati": 48.5,
    "piano": {
     "valido": true,
-    "ingresso_min": 12.4931,
-    "ingresso_max": 14.4469,
-    "stop": 9.5626,
-    "distanza_stop_pct": 29.01,
-    "quota_capitale_pct": 3.4
+    "ingresso_min": 12.4767,
+    "ingresso_max": 14.5433,
+    "stop": 9.3769,
+    "distanza_stop_pct": 30.59,
+    "quota_capitale_pct": 3.3
    },
    "comunicazioni_sec": []
   },
   {
-   "ticker": "PBHC",
-   "nome": "Pathfinder Bancorp, Inc.",
+   "ticker": "USEA",
+   "nome": "United Maritime Corp",
+   "crescita_ricavi": -0.1684,
+   "debito_equity": 131.9,
+   "settore": "Industrials",
+   "trimestrale": "2027-03-17",
+   "misure": {
+    "chiusura": 3.41,
+    "variazione": 0.0271,
+    "volume_rel": 1.5901,
+    "pos_chiusura": 0.7551,
+    "sma20": 3.1704,
+    "sma50": 2.7859,
+    "sma200": 2.3856,
+    "atr": 0.1975,
+    "distanza_atr": 1.2127,
+    "contrazione": 1.0713,
+    "rend_3m": 0.4408,
+    "scambi_medi_usd": 581659.4875
+   },
+   "extra_spy_3m": 0.4742,
+   "punti": {
+    "forza_relativa": 29.0,
+    "volume": 10.5,
+    "volatilita": 0.0,
+    "fondamentali": 5.0
+   },
+   "punti_calcolati": 44.5,
+   "piano": {
+    "valido": true,
+    "ingresso_min": 3.3112,
+    "ingresso_max": 3.5088,
+    "stop": 3.0149,
+    "distanza_stop_pct": 11.59,
+    "quota_capitale_pct": 8.6
+   },
+   "comunicazioni_sec": []
+  },
+  {
+   "ticker": "CODI",
+   "nome": "Compass Diversified Holdings",
+   "crescita_ricavi": -0.1142,
+   "debito_equity": 334.8,
+   "settore": "Industrials",
+   "trimestrale": "2027-03-04",
+   "misure": {
+    "chiusura": 13.82,
+    "variazione": 0.0014,
+    "volume_rel": 1.5262,
+    "pos_chiusura": 0.8095,
+    "sma20": 13.9265,
+    "sma50": 12.6166,
+    "sma200": 11.0832,
+    "atr": 0.5493,
+    "distanza_atr": -0.1939,
+    "contrazione": 0.8396,
+    "rend_3m": 0.2518,
+    "scambi_medi_usd": 11294325.2104
+   },
+   "extra_spy_3m": 0.2852,
+   "punti": {
+    "forza_relativa": 27.8,
+    "volume": 10.2,
+    "volatilita": 5.3,
+    "fondamentali": 0.0
+   },
+   "punti_calcolati": 43.3,
+   "piano": {
+    "valido": true,
+    "ingresso_min": 13.5454,
+    "ingresso_max": 14.0946,
+    "stop": 12.7214,
+    "distanza_stop_pct": 7.95,
+    "quota_capitale_pct": 12.6
+   },
+   "comunicazioni_sec": []
+  },
+  {
+   "ticker": "BST",
+   "nome": "BlackRock Science & Technology Trust",
    "crescita_ricavi": null,
-   "debito_equity": 131.0,
+   "debito_equity": null,
    "settore": "Financial Services",
    "trimestrale": null,
    "misure": {
-    "chiusura": 17.81,
-    "variazione": 0.0034,
-    "volume_rel": 3.2841,
-    "pos_chiusura": 1.0,
-    "sma20": 17.756,
-    "sma50": 17.2294,
-    "sma200": 15.6161,
-    "atr": 0.4093,
-    "distanza_atr": 0.1319,
-    "contrazione": 0.9188,
-    "rend_3m": 0.0417,
-    "scambi_medi_usd": 48230.8003
+    "chiusura": 45.49,
+    "variazione": 0.0179,
+    "volume_rel": 3.3404,
+    "pos_chiusura": 0.7344,
+    "sma20": 43.0401,
+    "sma50": 42.6617,
+    "sma200": 41.2953,
+    "atr": 1.4857,
+    "distanza_atr": 1.6491,
+    "contrazione": 0.9323,
+    "rend_3m": -0.0249,
+    "scambi_medi_usd": 4756893.649
    },
-   "extra_spy_3m": 0.0739,
+   "extra_spy_3m": 0.0085,
    "punti": {
-    "forza_relativa": 22.3,
-    "volume": 20.7,
-    "volatilita": 2.7,
-    "fondamentali": 5.0
-   },
-   "punti_calcolati": 50.7,
-   "piano": {
-    "valido": true,
-    "ingresso_min": 17.6054,
-    "ingresso_max": 18.0146,
-    "stop": 16.9914,
-    "distanza_stop_pct": 4.6,
-    "quota_capitale_pct": 20.0
-   },
-   "comunicazioni_sec": []
-  },
-  {
-   "ticker": "LUXE",
-   "nome": "LuxExperience B.V.",
-   "crescita_ricavi": null,
-   "debito_equity": null,
-   "settore": "Consumer Cyclical",
-   "trimestrale": "2027-02-09",
-   "misure": {
-    "chiusura": 11.83,
-    "variazione": 0.0198,
-    "volume_rel": 2.4786,
-    "pos_chiusura": 0.7931,
-    "sma20": 11.006,
-    "sma50": 10.5222,
-    "sma200": 8.7748,
-    "atr": 0.4454,
-    "distanza_atr": 1.8499,
-    "contrazione": 0.8675,
-    "rend_3m": 0.2558,
-    "scambi_medi_usd": 2111090.9602
-   },
-   "extra_spy_3m": 0.288,
-   "punti": {
-    "forza_relativa": 27.8,
-    "volume": 15.9,
-    "volatilita": 4.4,
-    "fondamentali": null
-   },
-   "punti_calcolati": 48.1,
-   "piano": {
-    "valido": true,
-    "ingresso_min": 11.6073,
-    "ingresso_max": 12.0527,
-    "stop": 10.9391,
-    "distanza_stop_pct": 7.53,
-    "quota_capitale_pct": 13.3
-   },
-   "comunicazioni_sec": []
-  },
-  {
-   "ticker": "FORTY",
-   "nome": "FORMULA SYSTEMS (1985) LTD",
-   "crescita_ricavi": null,
-   "debito_equity": null,
-   "settore": "Technology",
-   "trimestrale": "2027-03-25",
-   "misure": {
-    "chiusura": 130.12,
-    "variazione": 0.0009,
-    "volume_rel": 2.1348,
-    "pos_chiusura": 1.0,
-    "sma20": 127.614,
-    "sma50": 121.2734,
-    "sma200": 116.3761,
-    "atr": 2.8381,
-    "distanza_atr": 0.883,
-    "contrazione": 0.9458,
-    "rend_3m": 0.146,
-    "scambi_medi_usd": 114075.467
-   },
-   "extra_spy_3m": 0.1782,
-   "punti": {
-    "forza_relativa": 25.8,
-    "volume": 13.8,
-    "volatilita": 1.8,
+    "forza_relativa": 18.1,
+    "volume": 21.0,
+    "volatilita": 2.3,
     "fondamentali": null
    },
    "punti_calcolati": 41.4,
    "piano": {
     "valido": true,
-    "ingresso_min": 128.7009,
-    "ingresso_max": 131.539,
-    "stop": 124.4438,
-    "distanza_stop_pct": 4.36,
-    "quota_capitale_pct": 20.0
+    "ingresso_min": 44.7472,
+    "ingresso_max": 46.2328,
+    "stop": 42.5187,
+    "distanza_stop_pct": 6.53,
+    "quota_capitale_pct": 15.3
+   },
+   "comunicazioni_sec": []
+  },
+  {
+   "ticker": "ZJYL",
+   "nome": "Jin Medical International Ltd.",
+   "crescita_ricavi": -0.1198,
+   "debito_equity": null,
+   "settore": "Healthcare",
+   "trimestrale": null,
+   "misure": {
+    "chiusura": 4.2,
+    "variazione": 0.1507,
+    "volume_rel": 1.5004,
+    "pos_chiusura": 0.9558,
+    "sma20": 4.0852,
+    "sma50": 3.4694,
+    "sma200": 2.5462,
+    "atr": 0.8286,
+    "distanza_atr": 0.1385,
+    "contrazione": 1.6655,
+    "rend_3m": 1.234,
+    "scambi_medi_usd": 277950.9676
+   },
+   "extra_spy_3m": 1.2674,
+   "punti": {
+    "forza_relativa": 29.8,
+    "volume": 10.0,
+    "volatilita": 0.0,
+    "fondamentali": 0.0
+   },
+   "punti_calcolati": 39.8,
+   "piano": {
+    "valido": true,
+    "ingresso_min": 3.7857,
+    "ingresso_max": 4.6143,
+    "stop": 2.5427,
+    "distanza_stop_pct": 39.46,
+    "quota_capitale_pct": 2.5
    },
    "comunicazioni_sec": []
   }
